@@ -1,13 +1,18 @@
-// Workitu - Professional Job Hunting Platform
+// Open Hunter - Professional Job Hunting Platform
 // Main JavaScript functionality
 
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize all components
     initializeNavigation();
+    initializeMobileMenu();
     initializeAnimations();
     initializeScrollEffects();
     initializeFormHandling();
+    initializeInteractiveFeatures();
     initializeAnalytics();
+    initializeSearchFunctionality();
+    initializePricingToggles();
+    initializeTestimonialSlider();
 });
 
 // Navigation functionality
@@ -31,6 +36,9 @@ function initializeNavigation() {
                     top: targetPosition,
                     behavior: 'smooth'
                 });
+
+                // Close mobile menu if open
+                closeMobileMenu();
             }
         });
     });
@@ -40,11 +48,65 @@ function initializeNavigation() {
         if (window.scrollY > 50) {
             navbar.style.background = 'rgba(37, 99, 235, 0.95)';
             navbar.style.backdropFilter = 'blur(10px)';
+            navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
         } else {
             navbar.style.background = 'transparent';
             navbar.style.backdropFilter = 'none';
+            navbar.style.boxShadow = 'none';
         }
     });
+}
+
+// Mobile menu functionality
+function initializeMobileMenu() {
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+    const overlay = document.querySelector('.mobile-overlay');
+
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function() {
+            toggleMobileMenu();
+        });
+    }
+
+    if (overlay) {
+        overlay.addEventListener('click', function() {
+            closeMobileMenu();
+        });
+    }
+
+    // Close menu on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeMobileMenu();
+        }
+    });
+}
+
+function toggleMobileMenu() {
+    const navMenu = document.querySelector('.nav-menu');
+    const overlay = document.querySelector('.mobile-overlay');
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+
+    navMenu.classList.toggle('active');
+    overlay.classList.toggle('active');
+    document.body.classList.toggle('menu-open');
+
+    // Animate hamburger to X
+    if (mobileMenuBtn) {
+        mobileMenuBtn.classList.toggle('active');
+    }
+}
+
+function closeMobileMenu() {
+    const navMenu = document.querySelector('.nav-menu');
+    const overlay = document.querySelector('.mobile-overlay');
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+
+    navMenu.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.classList.remove('menu-open');
+    mobileMenuBtn.classList.remove('active');
 }
 
 // Animation functionality
@@ -64,9 +126,23 @@ function initializeAnimations() {
     }, observerOptions);
 
     // Observe elements for animation
-    const animateElements = document.querySelectorAll('.feature-card, .testimonial-card, .pricing-card, .step');
+    const animateElements = document.querySelectorAll('.feature-card, .testimonial-card, .pricing-card, .step, .team-member, .tech-card');
     animateElements.forEach(element => {
         observer.observe(element);
+    });
+
+    // Add hover effects
+    const cards = document.querySelectorAll('.feature-card, .pricing-card, .testimonial-card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.1)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+        });
     });
 }
 
@@ -125,7 +201,7 @@ function initializeScrollEffects() {
     }
 }
 
-// Form handling
+// Form handling with validation
 function initializeFormHandling() {
     // Newsletter signup
     const newsletterForm = document.querySelector('#newsletter-form');
@@ -134,9 +210,14 @@ function initializeFormHandling() {
             e.preventDefault();
             const email = this.querySelector('input[type="email"]').value;
 
-            // Simulate API call
-            showNotification('Thank you for subscribing! Check your email for updates.', 'success');
-            this.reset();
+            if (validateEmail(email)) {
+                // Simulate API call
+                showNotification('Thank you for subscribing! Check your email for updates.', 'success');
+                this.reset();
+                trackEvent('newsletter_signup', { email: email });
+            } else {
+                showNotification('Please enter a valid email address.', 'error');
+            }
         });
     }
 
@@ -146,11 +227,181 @@ function initializeFormHandling() {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
             const formData = new FormData(this);
+            const isValid = validateContactForm(this);
 
-            // Simulate API call
-            showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
-            this.reset();
+            if (isValid) {
+                // Simulate API call
+                showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
+                this.reset();
+                trackEvent('contact_form_submit', {
+                    name: formData.get('name'),
+                    email: formData.get('email')
+                });
+            }
         });
+    }
+
+    // Job search form
+    const jobSearchForm = document.querySelector('#job-search-form');
+    if (jobSearchForm) {
+        jobSearchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const keyword = this.querySelector('input[name="keyword"]').value;
+            const location = this.querySelector('input[name="location"]').value;
+
+            if (keyword.trim() || location.trim()) {
+                showNotification('Searching for jobs...', 'info');
+                trackEvent('job_search', { keyword, location });
+                // Simulate search results
+                setTimeout(() => {
+                    showNotification('Found 1,234 matching jobs!', 'success');
+                }, 2000);
+            } else {
+                showNotification('Please enter a job title or location.', 'warning');
+            }
+        });
+    }
+}
+
+// Email validation
+function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+// Contact form validation
+function validateContactForm(form) {
+    const name = form.querySelector('input[name="name"]').value;
+    const email = form.querySelector('input[name="email"]').value;
+    const message = form.querySelector('textarea[name="message"]').value;
+
+    if (!name.trim()) {
+        showNotification('Please enter your name.', 'error');
+        return false;
+    }
+
+    if (!validateEmail(email)) {
+        showNotification('Please enter a valid email address.', 'error');
+        return false;
+    }
+
+    if (!message.trim()) {
+        showNotification('Please enter a message.', 'error');
+        return false;
+    }
+
+    return true;
+}
+
+// Interactive features
+function initializeInteractiveFeatures() {
+    // Button click effects
+    const buttons = document.querySelectorAll('.btn');
+    buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            // Create ripple effect
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+
+            this.appendChild(ripple);
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+    });
+
+    // Feature card interactions
+    const featureCards = document.querySelectorAll('.feature-card');
+    featureCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const featureName = this.querySelector('h3').textContent;
+            showNotification(`Learn more about ${featureName}`, 'info');
+            trackEvent('feature_click', { feature: featureName });
+        });
+    });
+
+    // Pricing card interactions
+    const pricingCards = document.querySelectorAll('.pricing-card');
+    pricingCards.forEach(card => {
+        const button = card.querySelector('.btn');
+        if (button) {
+            button.addEventListener('click', function() {
+                const planName = card.querySelector('h3').textContent;
+                showNotification(`Starting ${planName} plan...`, 'info');
+                trackEvent('pricing_click', { plan: planName });
+            });
+        }
+    });
+}
+
+// Search functionality
+function initializeSearchFunctionality() {
+    const searchInput = document.querySelector('#search-input');
+    if (searchInput) {
+        let searchTimeout;
+
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            const query = this.value.trim();
+
+            searchTimeout = setTimeout(() => {
+                if (query.length > 2) {
+                    performSearch(query);
+                }
+            }, 300);
+        });
+    }
+}
+
+function performSearch(query) {
+    // Simulate search functionality
+    console.log('Searching for:', query);
+    trackEvent('search', { query: query });
+    
+    // In a real implementation, this would make an API call
+    showNotification(`Searching for "${query}"...`, 'info');
+}
+
+// Pricing toggles
+function initializePricingToggles() {
+    const pricingToggle = document.querySelector('#pricing-toggle');
+    const pricingCards = document.querySelectorAll('.pricing-card .price .amount');
+
+    if (pricingToggle) {
+        pricingToggle.addEventListener('change', function() {
+            const isAnnual = this.checked;
+            
+            pricingCards.forEach(card => {
+                const currentPrice = parseInt(card.textContent.replace('$', ''));
+                const newPrice = isAnnual ? Math.round(currentPrice * 0.8) : Math.round(currentPrice / 0.8);
+                card.textContent = `$${newPrice}`;
+            });
+
+            trackEvent('pricing_toggle', { billing: isAnnual ? 'annual' : 'monthly' });
+        });
+    }
+}
+
+// Testimonial slider
+function initializeTestimonialSlider() {
+    const testimonials = document.querySelectorAll('.testimonial-card');
+    let currentIndex = 0;
+
+    if (testimonials.length > 1) {
+        setInterval(() => {
+            testimonials[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % testimonials.length;
+            testimonials[currentIndex].classList.add('active');
+        }, 5000);
     }
 }
 
@@ -158,7 +409,12 @@ function initializeFormHandling() {
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
     notification.className = `notification notification-${type}`;
-    notification.textContent = message;
+    notification.innerHTML = `
+        <div class="notification-content">
+            <span class="notification-message">${message}</span>
+            <button class="notification-close">&times;</button>
+        </div>
+    `;
 
     // Style the notification
     Object.assign(notification.style, {
@@ -171,7 +427,9 @@ function showNotification(message, type = 'info') {
         fontWeight: '500',
         zIndex: '1000',
         transform: 'translateX(100%)',
-        transition: 'transform 0.3s ease'
+        transition: 'transform 0.3s ease',
+        maxWidth: '400px',
+        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.2)'
     });
 
     // Set background color based on type
@@ -186,18 +444,30 @@ function showNotification(message, type = 'info') {
 
     document.body.appendChild(notification);
 
+    // Add close button functionality
+    const closeBtn = notification.querySelector('.notification-close');
+    closeBtn.addEventListener('click', () => {
+        removeNotification(notification);
+    });
+
     // Animate in
     setTimeout(() => {
         notification.style.transform = 'translateX(0)';
     }, 100);
 
-    // Remove after 5 seconds
+    // Auto remove after 5 seconds
     setTimeout(() => {
-        notification.style.transform = 'translateX(100%)';
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 300);
+        removeNotification(notification);
     }, 5000);
+}
+
+function removeNotification(notification) {
+    notification.style.transform = 'translateX(100%)';
+    setTimeout(() => {
+        if (notification.parentNode) {
+            document.body.removeChild(notification);
+        }
+    }, 300);
 }
 
 // Analytics and tracking
@@ -229,6 +499,18 @@ function initializeAnalytics() {
             });
         });
     });
+
+    // Track scroll depth
+    let maxScroll = 0;
+    window.addEventListener('scroll', function() {
+        const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+        if (scrollPercent > maxScroll) {
+            maxScroll = scrollPercent;
+            if (maxScroll % 25 === 0) {
+                trackEvent('scroll_depth', { depth: maxScroll });
+            }
+        }
+    });
 }
 
 // Event tracking function
@@ -239,6 +521,11 @@ function trackEvent(eventName, parameters = {}) {
     // Example: Google Analytics 4
     if (typeof gtag !== 'undefined') {
         gtag('event', eventName, parameters);
+    }
+
+    // Example: Facebook Pixel
+    if (typeof fbq !== 'undefined') {
+        fbq('track', eventName, parameters);
     }
 }
 
@@ -305,6 +592,30 @@ function initializeAccessibility() {
     // Remove keyboard navigation class on mouse click
     document.addEventListener('mousedown', function() {
         document.body.classList.remove('keyboard-navigation');
+    });
+
+    // Focus management for modals
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+        const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        modal.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                if (e.shiftKey) {
+                    if (document.activeElement === firstElement) {
+                        e.preventDefault();
+                        lastElement.focus();
+                    }
+                } else {
+                    if (document.activeElement === lastElement) {
+                        e.preventDefault();
+                        firstElement.focus();
+                    }
+                }
+            }
+        });
     });
 }
 
