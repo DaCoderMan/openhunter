@@ -1,0 +1,33 @@
+{
+  "name": "workitu",
+  "version": "1.0.0",
+  "description": "AI-Powered Job Hunting Platform",
+  "main": "script.js",
+  "scripts": {
+    "dev": "http-server . -p 3000 -o",
+    "build": "echo 'Static site - no build required'",
+    "start": "http-server . -p 3000",
+    "preview": "http-server . -p 3000 -o"
+  },
+  "keywords": [
+    "jobs",
+    "career",
+    "AI",
+    "job-search",
+    "recruitment",
+    "workitu"
+  ],
+  "author": "Workitu Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/workitu.com.git"
+  },
+  "homepage": "https://workitu.com",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

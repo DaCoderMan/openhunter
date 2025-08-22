@@ -1,0 +1,65 @@
+# Robots.txt for Workitu - AI-Powered Job Hunting Platform
+# This file tells search engine crawlers which pages they can and cannot access
+
+User-agent: *
+Allow: /
+
+# Allow access to important directories
+Allow: /images/
+Allow: /css/
+Allow: /js/
+Allow: /blog/
+Allow: /about
+Allow: /features
+Allow: /pricing
+Allow: /contact
+
+# Disallow access to sensitive or unnecessary directories
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /temp/
+Disallow: /cache/
+Disallow: /logs/
+Disallow: /backup/
+
+# Disallow access to files that shouldn't be indexed
+Disallow: /*.json
+Disallow: /*.xml
+Disallow: /*.txt
+Disallow: /*?
+Disallow: /*#
+Disallow: /search
+Disallow: /login
+Disallow: /signup
+Disallow: /dashboard
+Disallow: /profile
+
+# Crawl-delay for different bots
+User-agent: googlebot
+Crawl-delay: 1
+
+User-agent: bingbot
+Crawl-delay: 1
+
+User-agent: slurp
+Crawl-delay: 2
+
+# Allow image crawling but limit rate
+User-agent: googlebot-image
+Allow: /images/
+Crawl-delay: 1
+
+# Mobile crawling
+User-agent: googlebot-mobile
+Allow: /
+
+# News crawling
+User-agent: googlebot-news
+Allow: /
+
+# Sitemap location
+Sitemap: https://workitu.com/sitemap.xml
+
+# Host directive for canonical domain
+Host: https://workitu.com
