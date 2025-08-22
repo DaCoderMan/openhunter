@@ -1,10 +1,10 @@
-# Workitu - AI-Powered Job Hunting Platform
+# Open Hunter - AI-Powered Job Hunting Platform
 
-![Workitu Logo](https://workitu.com/images/logo.png)
+![Open Hunter Logo](https://openhunter.com/images/logo.png)
 
 ## 🚀 Revolutionizing Job Search with AI
 
-Workitu is a cutting-edge AI-powered job hunting platform that uses advanced artificial intelligence to match professionals with their ideal career opportunities. Our platform analyzes skills, experience, and career goals to provide personalized job recommendations with 98% accuracy.
+Open Hunter is a cutting-edge AI-powered job hunting platform that uses advanced artificial intelligence to match professionals with their ideal career opportunities. Our platform analyzes skills, experience, and career goals to provide personalized job recommendations with 98% accuracy.
 
 ## ✨ Key Features
 

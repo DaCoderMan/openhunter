@@ -8,45 +8,45 @@
 
     <!-- Main Pages - Highest Priority -->
     <url>
-        <loc>https://workitu.com/</loc>
+        <loc>https://openhunter.com/</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
         <image:image>
-            <image:loc>https://workitu.com/images/hero-dashboard.png</image:loc>
-            <image:title>Workitu AI Dashboard</image:title>
+            <image:loc>https://openhunter.com/images/hero-dashboard.png</image:loc>
+            <image:title>Open Hunter AI Dashboard</image:title>
             <image:caption>AI-powered job matching dashboard interface</image:caption>
         </image:image>
     </url>
 
     <url>
-        <loc>https://workitu.com/about</loc>
+        <loc>https://openhunter.com/about</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
         <image:image>
-            <image:loc>https://workitu.com/images/about-hero.jpg</image:loc>
-            <image:title>Workitu Team</image:title>
-            <image:caption>Meet the Workitu team behind AI-powered job matching</image:caption>
+            <image:loc>https://openhunter.com/images/about-hero.jpg</image:loc>
+            <image:title>Open Hunter Team</image:title>
+            <image:caption>Meet the Open Hunter team behind AI-powered job matching</image:caption>
         </image:image>
     </url>
 
     <url>
-        <loc>https://workitu.com/features</loc>
+        <loc>https://openhunter.com/features</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/pricing</loc>
+        <loc>https://openhunter.com/pricing</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/how-it-works</loc>
+        <loc>https://openhunter.com/how-it-works</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -54,35 +54,35 @@
 
     <!-- Blog Pages -->
     <url>
-        <loc>https://workitu.com/blog</loc>
+        <loc>https://openhunter.com/blog</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/blog/ai-job-search-guide</loc>
+        <loc>https://openhunter.com/blog/ai-job-search-guide</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/blog/career-tips-2024</loc>
+        <loc>https://openhunter.com/blog/career-tips-2024</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/blog/resume-optimization</loc>
+        <loc>https://openhunter.com/blog/resume-optimization</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/blog/interview-preparation</loc>
+        <loc>https://openhunter.com/blog/interview-preparation</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
@@ -90,21 +90,21 @@
 
     <!-- Company Pages -->
     <url>
-        <loc>https://workitu.com/contact</loc>
+        <loc>https://openhunter.com/contact</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/careers</loc>
+        <loc>https://openhunter.com/careers</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/press</loc>
+        <loc>https://openhunter.com/press</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
@@ -112,21 +112,21 @@
 
     <!-- Legal Pages -->
     <url>
-        <loc>https://workitu.com/privacy-policy</loc>
+        <loc>https://openhunter.com/privacy-policy</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/terms-of-service</loc>
+        <loc>https://openhunter.com/terms-of-service</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/cookie-policy</loc>
+        <loc>https://openhunter.com/cookie-policy</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
@@ -134,14 +134,14 @@
 
     <!-- Support Pages -->
     <url>
-        <loc>https://workitu.com/help</loc>
+        <loc>https://openhunter.com/help</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.5</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/community</loc>
+        <loc>https://openhunter.com/community</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.6</priority>
@@ -149,21 +149,21 @@
 
     <!-- Success Stories and Case Studies -->
     <url>
-        <loc>https://workitu.com/success-stories</loc>
+        <loc>https://openhunter.com/success-stories</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/case-studies/tech-startup</loc>
+        <loc>https://openhunter.com/case-studies/tech-startup</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
 
     <url>
-        <loc>https://workitu.com/case-studies/enterprise-hiring</loc>
+        <loc>https://openhunter.com/case-studies/enterprise-hiring</loc>
         <lastmod>2024-12-19</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
